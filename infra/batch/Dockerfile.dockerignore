@@ -1,0 +1,7 @@
+**
+!infra/batch/Dockerfile
+!infra/batch/requirements.txt
+!infra/batch/worker.py
+!src/ingest_transactions.py
+!src/transaction_schema.py
+!src/verify_ingestion.py

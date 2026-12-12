@@ -1,0 +1,135 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Private AWS Batch Fargate jobs for versioned Credit Card ingestion.
+Parameters:
+  VpcId: {Type: 'AWS::EC2::VPC::Id'}
+  PrivateSubnets: {Type: 'List<AWS::EC2::Subnet::Id>'}
+  RepositoryName:
+    Type: String
+    AllowedPattern: '[a-z0-9]+(?:[._/-][a-z0-9]+)*'
+    Description: Existing private ECR repository in this account and region.
+  ImageDigest:
+    Type: String
+    AllowedPattern: '[a-f0-9]{64}'
+    Description: Digest of the batch worker image without its sha256 prefix.
+Resources:
+  Data:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault: {SSEAlgorithm: AES256}
+      VersioningConfiguration: {Status: Enabled}
+      OwnershipControls: {Rules: [{ObjectOwnership: BucketOwnerEnforced}]}
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+  TLS:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Data
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Deny
+            Principal: '*'
+            Action: 's3:*'
+            Resource: [!GetAtt Data.Arn, !Sub '${Data.Arn}/*']
+            Condition: {Bool: {'aws:SecureTransport': 'false'}}
+          - Effect: Deny
+            Principal: '*'
+            Action: 's3:PutObject'
+            Resource: !Sub '${Data.Arn}/derived/credit_card/*'
+            Condition: {Null: {'s3:if-none-match': 'true'}}
+  Logs:
+    Type: AWS::Logs::LogGroup
+    Properties: {RetentionInDays: 14}
+  WorkerRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement: [{Effect: Allow, Principal: {Service: ecs-tasks.amazonaws.com}, Action: 'sts:AssumeRole'}]
+      Policies:
+        - PolicyName: PinnedInputAndDerivedObjects
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: 's3:GetObjectVersion'
+                Resource: !Sub '${Data.Arn}/raw/credit_card/creditcard.csv'
+              - Effect: Allow
+                Action: ['s3:PutObject', 's3:GetObject']
+                Resource: [!Sub '${Data.Arn}/derived/credit_card/objects/*.parquet', !Sub '${Data.Arn}/derived/credit_card/runs/*/manifest.json']
+  ExecutionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement: [{Effect: Allow, Principal: {Service: ecs-tasks.amazonaws.com}, Action: 'sts:AssumeRole'}]
+      Policies:
+        - PolicyName: PullWorkerAndWriteLogs
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - {Effect: Allow, Action: 'ecr:GetAuthorizationToken', Resource: '*'}
+              - Effect: Allow
+                Action: ['ecr:BatchGetImage', 'ecr:GetDownloadUrlForLayer', 'ecr:BatchCheckLayerAvailability']
+                Resource: !Sub 'arn:${AWS::Partition}:ecr:${AWS::Region}:${AWS::AccountId}:repository/${RepositoryName}'
+              - Effect: Allow
+                Action: ['logs:CreateLogStream', 'logs:PutLogEvents']
+                Resource: !GetAtt Logs.Arn
+  Group:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Outbound HTTPS for S3, ECR and CloudWatch Logs. No inbound connections.
+      VpcId: !Ref VpcId
+      SecurityGroupEgress:
+        - {IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: 0.0.0.0/0}
+  Compute:
+    Type: AWS::Batch::ComputeEnvironment
+    Properties:
+      Type: MANAGED
+      State: ENABLED
+      ComputeResources:
+        Type: FARGATE
+        MaxvCpus: 4
+        Subnets: !Ref PrivateSubnets
+        SecurityGroupIds: [!Ref Group]
+  Queue:
+    Type: AWS::Batch::JobQueue
+    Properties:
+      Priority: 1
+      State: ENABLED
+      ComputeEnvironmentOrder: [{Order: 1, ComputeEnvironment: !Ref Compute}]
+  Worker:
+    Type: AWS::Batch::JobDefinition
+    Properties:
+      Type: container
+      PlatformCapabilities: [FARGATE]
+      Timeout: {AttemptDurationSeconds: 3600}
+      RetryStrategy: {Attempts: 2}
+      ContainerProperties:
+        Image: !Sub '${AWS::AccountId}.dkr.ecr.${AWS::Region}.${AWS::URLSuffix}/${RepositoryName}@sha256:${ImageDigest}'
+        Command: ['--input-version', 'Ref::inputVersion', '--run-id', 'Ref::runId']
+        JobRoleArn: !GetAtt WorkerRole.Arn
+        ExecutionRoleArn: !GetAtt ExecutionRole.Arn
+        ResourceRequirements: [{Type: VCPU, Value: '1'}, {Type: MEMORY, Value: '4096'}]
+        NetworkConfiguration: {AssignPublicIp: DISABLED}
+        FargatePlatformConfiguration: {PlatformVersion: '1.4.0'}
+        Environment:
+          - {Name: DATA_BUCKET, Value: !Ref Data}
+          - {Name: BATCH_IMAGE_DIGEST, Value: !Ref ImageDigest}
+        LogConfiguration:
+          LogDriver: awslogs
+          Options:
+            awslogs-region: !Ref 'AWS::Region'
+            awslogs-group: !Ref Logs
+            awslogs-stream-prefix: ingest
+Outputs:
+  DataBucket: {Value: !Ref Data}
+  JobQueue: {Value: !Ref Queue}
+  JobDefinition: {Value: !Ref Worker}

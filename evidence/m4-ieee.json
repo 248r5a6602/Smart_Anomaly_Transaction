@@ -1,0 +1,83 @@
+{
+  "source": "ieee_cis",
+  "input_sha256": {
+    "ieee_cis_train.parquet": "d22c2f3c55002bff981a5be6c76537baf5cffd53a92848ef40411e2261c4a14b",
+    "ieee_cis_train_features.parquet": "d3a6dba945b505fd052b522687d0eb5e3ee4e49b82cf4a1f2e93111aebdc1592"
+  },
+  "feature_columns": [
+    "amount",
+    "transaction_category"
+  ],
+  "source_category_column": "raw_ProductCD",
+  "split_policy": "60/20/20 by row count, ties kept together at chronological boundaries",
+  "selection_policy": "highest validation average precision; threshold maximizes validation F1",
+  "splits": {
+    "fit": {
+      "rows": 354324,
+      "positive_labels": 11988,
+      "prevalence": 0.03383344057980831,
+      "offset_min": 86400.0,
+      "offset_max": 8745772.0
+    },
+    "validation": {
+      "rows": 118108,
+      "positive_labels": 4611,
+      "prevalence": 0.03904053916754157,
+      "offset_min": 8745798.0,
+      "offset_max": 12192842.0
+    },
+    "test": {
+      "rows": 118108,
+      "positive_labels": 4064,
+      "prevalence": 0.034409184813899145,
+      "offset_min": 12192900.0,
+      "offset_max": 15811131.0
+    }
+  },
+  "validation": {
+    "logistic_regression": {
+      "average_precision": 0.1192340594703262,
+      "roc_auc": 0.7565633913948224,
+      "threshold": 0.7578455104522279,
+      "precision": 0.1527057847812565,
+      "recall": 0.31945348080676644,
+      "f1": 0.20663533702742512,
+      "true_negative": 105324,
+      "false_positive": 8173,
+      "false_negative": 3138,
+      "true_positive": 1473
+    },
+    "decision_tree": {
+      "average_precision": 0.11488331031927776,
+      "roc_auc": 0.7506429752722651,
+      "threshold": 0.743437326992478,
+      "precision": 0.13741578280301514,
+      "recall": 0.4467577531988723,
+      "f1": 0.21018263442505866,
+      "true_negative": 100566,
+      "false_positive": 12931,
+      "false_negative": 2551,
+      "true_positive": 2060
+    }
+  },
+  "selected_model": "logistic_regression",
+  "test": {
+    "average_precision": 0.11236812602291227,
+    "roc_auc": 0.7364898667978543,
+    "threshold": 0.7578455104522279,
+    "precision": 0.143674951130969,
+    "recall": 0.2531988188976378,
+    "f1": 0.18332442544094069,
+    "true_negative": 107911,
+    "false_positive": 6133,
+    "false_negative": 3035,
+    "true_positive": 1029
+  },
+  "versions": {
+    "python": "3.8.10",
+    "pandas": "2.0.3",
+    "pyarrow": "17.0.0",
+    "numpy": "1.24.4",
+    "sklearn": "1.3.2"
+  }
+}

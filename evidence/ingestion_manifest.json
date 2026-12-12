@@ -1,0 +1,101 @@
+{
+  "adapter_version": "1.0",
+  "schema_version": "1.0",
+  "run_note": "Completed CSV partitions from the first run plus the completed Retail retry.",
+  "partitions": [
+    {
+      "source": "credit_card",
+      "partition": "raw",
+      "rows_read": 284807,
+      "rows_written": 284807,
+      "rejected_rows": 0,
+      "positive_fraud_labels": 492,
+      "null_fraud_labels": 0,
+      "review_flags": 0,
+      "amounts_rounded": 0,
+      "canonical": "credit_card_raw.parquet",
+      "features": "credit_card_raw_features.parquet",
+      "input_sha256": {
+        "creditcard.csv": "76274b691b16a6c49d3f159c883398e03ccd6d1ee12d9d8ee38f4b4b98551a89"
+      },
+      "input_hash_timing": "Recomputed when collecting completed partitions"
+    },
+    {
+      "source": "paysim",
+      "partition": "raw",
+      "rows_read": 6362620,
+      "rows_written": 6362620,
+      "rejected_rows": 0,
+      "positive_fraud_labels": 8213,
+      "null_fraud_labels": 0,
+      "review_flags": 16,
+      "amounts_rounded": 0,
+      "canonical": "paysim_raw.parquet",
+      "features": "paysim_raw_features.parquet",
+      "input_sha256": {
+        "PS_20174392719_1491204439457_log.csv": "16910f90577b0d981bf8ff289714510bb89bc71bff7d3f220f024e287e4eea6b"
+      },
+      "input_hash_timing": "Recomputed when collecting completed partitions"
+    },
+    {
+      "source": "ieee_cis",
+      "partition": "train",
+      "rows_read": 590540,
+      "rows_written": 590540,
+      "rejected_rows": 0,
+      "positive_fraud_labels": 20663,
+      "null_fraud_labels": 0,
+      "review_flags": 0,
+      "amounts_rounded": 0,
+      "canonical": "ieee_cis_train.parquet",
+      "features": "ieee_cis_train_features.parquet",
+      "input_sha256": {
+        "ieee-fraud-detection/train_transaction.csv": "3a5c83ab6b3cc13dcabe5ffa9f522307fd5f7f7b6e6f6a60c32284ca6283d642",
+        "ieee-fraud-detection/train_identity.csv": "b63c725d8377be90a995268d97f347c17d456b95db45807adcf9f59cd603c37c"
+      },
+      "input_hash_timing": "Recomputed when collecting completed partitions",
+      "identity_input_rows": 144233,
+      "identity_matches": 144233,
+      "identity_unmatched_rows": 0
+    },
+    {
+      "source": "ieee_cis",
+      "partition": "test",
+      "rows_read": 506691,
+      "rows_written": 506691,
+      "rejected_rows": 0,
+      "positive_fraud_labels": 0,
+      "null_fraud_labels": 506691,
+      "review_flags": 0,
+      "amounts_rounded": 0,
+      "canonical": "ieee_cis_test.parquet",
+      "features": "ieee_cis_test_features.parquet",
+      "input_sha256": {
+        "ieee-fraud-detection/test_transaction.csv": "2a8e51f1d335a86025d2b7f45beb9b78d0ab1edd726ef531d8b71a8a0065c011",
+        "ieee-fraud-detection/test_identity.csv": "3e5978cb13ca5e72f52babc4349ae0125e14b87ca8bfabe952ab67bb4ff1e10b"
+      },
+      "input_hash_timing": "Recomputed when collecting completed partitions",
+      "identity_input_rows": 141907,
+      "identity_matches": 141907,
+      "identity_unmatched_rows": 0
+    },
+    {
+      "source": "online_retail_ii",
+      "partition": "raw",
+      "rows_read": 1067371,
+      "rows_written": 1067371,
+      "rejected_rows": 0,
+      "positive_fraud_labels": 0,
+      "null_fraud_labels": 1067371,
+      "review_flags": 22951,
+      "amounts_rounded": 0,
+      "sheet:Year 2009-2010": 525461,
+      "sheet:Year 2010-2011": 541910,
+      "canonical": "online_retail_ii_raw.parquet",
+      "features": "online_retail_ii_raw_features.parquet",
+      "input_sha256": {
+        "online_retail_II.xlsx": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980"
+      }
+    }
+  ]
+}

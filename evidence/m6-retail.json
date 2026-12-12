@@ -1,0 +1,89 @@
+{
+  "source": "online_retail_ii",
+  "input_sha256": "e75b23cf3add399ee11e439986537c8f1369e0dff0360fd0bb6836a02f736cf1",
+  "input_line_count": 1067371,
+  "calendar": {
+    "observed_first": "2009-12-01",
+    "observed_last": "2011-12-09",
+    "model_first": "2009-12-02",
+    "model_last": "2011-12-08",
+    "model_days": 737,
+    "zero_observation_days": 135
+  },
+  "horizon_days": 7,
+  "weekly_origins_per_split": 8,
+  "selection_metric": "minimum validation MAE",
+  "versions": {
+    "python": "3.8.10",
+    "numpy": "1.24.4",
+    "pandas": "2.0.3"
+  },
+  "targets": {
+    "invoice_line_count": {
+      "validation_first": "2011-08-19",
+      "validation_last": "2011-10-13",
+      "validation": {
+        "same_day_last_week": {
+          "mae": 541.6964285714286,
+          "rmse": 740.4127830377555,
+          "wape": 0.333872636421669,
+          "mean_error": -127.19642857142857
+        },
+        "weekday_mean_4_weeks": {
+          "mae": 480.77232142857144,
+          "rmse": 648.4301053795235,
+          "wape": 0.2963222831231152,
+          "mean_error": -268.8705357142857
+        },
+        "trailing_7_day_mean": {
+          "mae": 684.3341836734693,
+          "rmse": 880.6856949941603,
+          "wape": 0.4217869013814335,
+          "mean_error": -127.19642857142854
+        }
+      },
+      "selected_method": "weekday_mean_4_weeks",
+      "holdout_first": "2011-10-14",
+      "holdout_last": "2011-12-08",
+      "holdout": {
+        "mae": 636.9553571428571,
+        "rmse": 847.6577339519598,
+        "wape": 0.24905390308616115,
+        "mean_error": -309.3125
+      }
+    },
+    "net_line_value": {
+      "validation_first": "2011-08-19",
+      "validation_last": "2011-10-13",
+      "validation": {
+        "same_day_last_week": {
+          "mae": 14842.237142857144,
+          "rmse": 20749.56815760286,
+          "wape": 0.48553866142108165,
+          "mean_error": -968.5199999999999
+        },
+        "weekday_mean_4_weeks": {
+          "mae": 12618.51378125,
+          "rmse": 18109.64554084715,
+          "wape": 0.4127933162299674,
+          "mean_error": -3575.8532276785713
+        },
+        "trailing_7_day_mean": {
+          "mae": 16042.921020408165,
+          "rmse": 21349.728777087676,
+          "wape": 0.5248170018144338,
+          "mean_error": -968.519999999998
+        }
+      },
+      "selected_method": "weekday_mean_4_weeks",
+      "holdout_first": "2011-10-14",
+      "holdout_last": "2011-12-08",
+      "holdout": {
+        "mae": 10615.222991071429,
+        "rmse": 14956.484257588716,
+        "wape": 0.24057127829240652,
+        "mean_error": -3946.878866071428
+      }
+    }
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "selection": "validation average precision",
+  "validation": {
+    "logistic_regression": {
+      "average_precision": 0.8137067825872205,
+      "roc_auc": 0.9749099967482697,
+      "precision": 0.3687150837988827,
+      "recall": 0.868421052631579,
+      "f1": 0.5176470588235295,
+      "threshold": 0.95
+    },
+    "random_forest": {
+      "average_precision": 0.8677399242869314,
+      "roc_auc": 0.9453387025595763,
+      "precision": 0.9558823529411765,
+      "recall": 0.8552631578947368,
+      "f1": 0.9027777777777778,
+      "threshold": 0.33
+    }
+  },
+  "selected_model": "random_forest",
+  "test": {
+    "average_precision": 0.8149355375997225,
+    "roc_auc": 0.9343765939004189,
+    "precision": 0.958904109589041,
+    "recall": 0.7368421052631579,
+    "f1": 0.8333333333333334,
+    "threshold": 0.33
+  },
+  "train_sha256": "929d6e75d36b735e6d757db81c94b68b21fc7b5752b81b0bafe034130e314066",
+  "test_sha256": "0c31662ed1b28d93f0ba6b9e6c0b6d53b3e56d8486b4d2bc8d21b10febcd545b",
+  "python": "3.8.10",
+  "pandas": "2.0.3",
+  "scikit_learn": "1.3.2",
+  "random_state": 42
+}

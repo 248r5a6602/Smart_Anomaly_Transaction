@@ -1,0 +1,86 @@
+{
+  "source": "credit_card",
+  "detector": "isolation_forest",
+  "features": [
+    "amount",
+    "V1",
+    "V2",
+    "V3",
+    "V4",
+    "V5",
+    "V6",
+    "V7",
+    "V8",
+    "V9",
+    "V10",
+    "V11",
+    "V12",
+    "V13",
+    "V14",
+    "V15",
+    "V16",
+    "V17",
+    "V18",
+    "V19",
+    "V20",
+    "V21",
+    "V22",
+    "V23",
+    "V24",
+    "V25",
+    "V26",
+    "V27",
+    "V28"
+  ],
+  "model_settings": {
+    "trees": 100,
+    "rows_per_tree": 512,
+    "random_state": 42
+  },
+  "input_sha256": {
+    "credit_card_raw.parquet": "635f2ecd3b0cbcbcb38d6964fa067328f3c7a22862300ee0e9d7adc14d539106",
+    "credit_card_raw_features.parquet": "e6d4b9f1d24d284e47c1409e917ae5657b7c56e56415068e3362bdaea362769a"
+  },
+  "target_validation_alert_rate": 0.01,
+  "threshold": 0.5892706825686582,
+  "score_direction": "higher is more unusual; alert when score > threshold",
+  "splits": {
+    "fit": {
+      "rows": 170888,
+      "offset_min": 0.0,
+      "offset_max": 120396.0
+    },
+    "validation": {
+      "rows": 56958,
+      "offset_min": 120397.0,
+      "offset_max": 145248.0
+    },
+    "test": {
+      "rows": 56961,
+      "offset_min": 145249.0,
+      "offset_max": 172792.0
+    }
+  },
+  "validation": {
+    "rows": 56958,
+    "alerts": 569,
+    "alert_rate": 0.009989817058183222
+  },
+  "test": {
+    "rows": 56961,
+    "alerts": 415,
+    "alert_rate": 0.007285686697916118
+  },
+  "versions": {
+    "python": "3.8.10",
+    "numpy": "1.24.4",
+    "pandas": "2.0.3",
+    "pyarrow": "17.0.0",
+    "scikit_learn": "1.3.2"
+  },
+  "retrospective_fraud_overlap": {
+    "label_positives": 75,
+    "positive_labels_flagged": 36,
+    "average_precision_against_fraud_labels": 0.05497206118348743
+  }
+}

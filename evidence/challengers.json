@@ -1,0 +1,28 @@
+{
+  "IEEE_XGBoost": {
+    "average_precision": 0.11526585391216244,
+    "roc_auc": 0.7509298962643097,
+    "threshold": 0.08797500282526016,
+    "precision": 0.14446653412856197,
+    "recall": 0.37549212598425197,
+    "f1": 0.20865522663567376,
+    "true_negative": 105007,
+    "false_positive": 9037,
+    "false_negative": 2538,
+    "true_positive": 1526
+  },
+  "invoice_line_count": {
+    "LSTM": {
+      "fit_iterations": 18,
+      "optimizer_message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "validation_wape": 0.3743203474076231,
+      "holdout_wape": 0.33421325872651436
+    },
+    "BiRNN": {
+      "fit_iterations": 18,
+      "optimizer_message": "STOP: TOTAL NO. of ITERATIONS REACHED LIMIT",
+      "validation_wape": 0.35809121267328836,
+      "holdout_wape": 0.3161845969433529
+    }
+  }
+}

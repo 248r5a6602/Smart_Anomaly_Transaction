@@ -1,0 +1,83 @@
+{
+  "source": "paysim",
+  "input_sha256": {
+    "paysim_raw.parquet": "8301e82850f05ea2708fca905be6a1a91c046fb9f629647f37e9ca1b39628a5a",
+    "paysim_raw_features.parquet": "c66d18063698d0fb7c6810646c94c09bc18f10c8bd0ed94351d7951ae284eb53"
+  },
+  "feature_columns": [
+    "amount",
+    "transaction_category"
+  ],
+  "source_category_column": "raw_type",
+  "split_policy": "60/20/20 by row count, ties kept together at chronological boundaries",
+  "selection_policy": "highest validation average precision; threshold maximizes validation F1",
+  "splits": {
+    "fit": {
+      "rows": 3820599,
+      "positive_labels": 3193,
+      "prevalence": 0.000835732826187726,
+      "offset_min": 1.0,
+      "offset_max": 281.0
+    },
+    "validation": {
+      "rows": 1293285,
+      "positive_labels": 770,
+      "prevalence": 0.0005953830748829531,
+      "offset_min": 282.0,
+      "offset_max": 355.0
+    },
+    "test": {
+      "rows": 1248736,
+      "positive_labels": 4250,
+      "prevalence": 0.0034034415601055788,
+      "offset_min": 356.0,
+      "offset_max": 743.0
+    }
+  },
+  "validation": {
+    "logistic_regression": {
+      "average_precision": 0.0031057794450799255,
+      "roc_auc": 0.882644533101201,
+      "threshold": 0.6531424688478598,
+      "precision": 0.004870724710214222,
+      "recall": 0.7077922077922078,
+      "f1": 0.009674871075685895,
+      "true_negative": 1181167,
+      "false_positive": 111348,
+      "false_negative": 225,
+      "true_positive": 545
+    },
+    "decision_tree": {
+      "average_precision": 0.15672516136657033,
+      "roc_auc": 0.9065860658955903,
+      "threshold": 0.9970490519025959,
+      "precision": 0.936,
+      "recall": 0.15194805194805194,
+      "f1": 0.26145251396648045,
+      "true_negative": 1292507,
+      "false_positive": 8,
+      "false_negative": 653,
+      "true_positive": 117
+    }
+  },
+  "selected_model": "decision_tree",
+  "test": {
+    "average_precision": 0.22260882864471526,
+    "roc_auc": 0.9134381094354003,
+    "threshold": 0.9970490519025959,
+    "precision": 0.9584954604409858,
+    "recall": 0.17388235294117646,
+    "f1": 0.2943636725751842,
+    "true_negative": 1244454,
+    "false_positive": 32,
+    "false_negative": 3511,
+    "true_positive": 739
+  },
+  "versions": {
+    "python": "3.8.10",
+    "pandas": "2.0.3",
+    "pyarrow": "17.0.0",
+    "numpy": "1.24.4",
+    "sklearn": "1.3.2"
+  }
+}

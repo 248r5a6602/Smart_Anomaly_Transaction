@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Smart Anomaly | Transaction Intelligence</title>
+  <link rel="stylesheet" href="/dashboard/styles.css">
+  <script src="/dashboard/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="shell masthead">
+      <a href="#operations" class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span> Smart Anomaly</a>
+      <nav aria-label="Workspace views">
+        <a id="operations-nav" href="#operations" aria-current="page">Operations</a><a id="performance-nav" href="#performance">Model performance</a>
+      </nav>
+      <span id="connection" class="connection" role="status">Connecting</span>
+    </div>
+  </header>
+  <main class="shell">
+    <p id="notice" class="notice" role="alert" hidden></p>
+    <section id="operations-view" aria-labelledby="operations-title">
+      <header class="intro">
+        <details class="intake"><summary>Score new records</summary>
+          <label>Model <select id="intake-model"><option value="fraud/ieee_cis">IEEE e-commerce fraud</option><option value="fraud/paysim">PaySim fraud</option><option value="fraud/credit_card">Credit Card fraud</option><option value="anomaly/credit_card">Credit Card anomaly</option><option value="anomaly/online_retail_ii">Retail daily anomaly</option></select></label>
+          <p>Edit the example for one record or choose a CSV. Use unique record IDs. Each upload accepts up to 100 rows and 900 KB. Flagged submissions enter the queue.</p>
+          <textarea id="intake-text" aria-label="CSV header and records" rows="4"></textarea>
+          <input id="intake-file" type="file" accept=".csv,text/csv" aria-label="Choose transaction CSV">
+          <button id="intake-send" type="button">Score and save</button>
+          <pre id="intake-result" role="status"></pre>
+        </details>
+        <p class="eyebrow">ANALYST WORKSPACE</p>
+        <h1 id="operations-title">Operations overview</h1>
+        <p>Investigate flagged examples across payment and retail sources, then check the retail outlook.</p>
+      </header>
+      <div class="ops-metrics" aria-label="Historical example queue totals">
+        <article><p>Open cases</p><strong id="open-count">—</strong><span>Awaiting investigation</span></article>
+        <article><p>Investigating</p><strong id="investigating-count">—</strong><span>Reviews in progress</span></article>
+        <article><p>Closed cases</p><strong id="closed-count">—</strong><span>Completed reviews</span></article>
+        <article><p>Sources in queue</p><strong id="source-count">—</strong><span>Independent datasets</span></article>
+      </div>
+      <div class="review-grid">
+        <section class="panel queue" aria-labelledby="queue-title">
+          <div class="panel-heading"><div><h2 id="queue-title">Review queue</h2><p>Historical examples and flagged submissions grouped by source.</p></div><span id="case-counter" class="counter">Loading</span></div>
+          <div class="filters">
+            <label class="control"><span>Source</span><select id="source-filter"><option value="">All sources</option></select></label>
+            <label class="control"><span>Status</span><select id="status-filter"><option value="">All statuses</option><option value="open">Open</option><option value="investigating">Investigating</option><option value="closed">Closed</option></select></label>
+          </div>
+          <div class="table-wrap"><table class="case-table"><caption class="sr-only">Select an example to review its evidence</caption><thead><tr><th>Case</th><th>Source</th><th>Status</th></tr></thead><tbody id="case-rows"></tbody></table></div>
+          <p id="empty-cases" hidden>No cases match these filters.</p>
+        </section>
+        <section class="panel inspector" aria-labelledby="detail-title">
+          <p class="eyebrow">CASE DETAILS</p>
+          <h2 id="detail-title">Select a case</h2><p id="case-meta"></p>
+          <div id="case-detail" hidden>
+            <div class="score-pair"><div><span>Model score</span><strong id="case-score"></strong></div><div><span>Alert cutoff</span><strong id="case-cutoff"></strong></div></div>
+            <h3>Model evidence</h3><p id="case-reason"></p>
+            <h3>Suggested check</h3><p id="case-next"></p>
+            <form id="review-form">
+              <label class="control"><span>Review status</span><select id="review-status"><option value="open">Open</option><option value="investigating">Investigating</option><option value="closed">Closed</option></select></label>
+              <label class="control"><span>Analyst note</span><textarea id="review-note" maxlength="1000" rows="2" placeholder="Record what you checked"></textarea></label>
+              <button id="review-save" type="submit">Save review</button>
+            </form>
+            <details id="history"><summary>Review history</summary><ol id="review-history"></ol></details>
+          </div>
+          <p id="review-result" class="action-result" role="status" aria-live="polite"></p>
+        </section>
+      </div>
+      <section class="panel" aria-labelledby="outlook-title">
+        <div class="panel-heading"><div><h2 id="outlook-title">Seven-day retail outlook</h2><p id="outlook-period">Loading the saved forecast</p></div>
+          <label class="control"><span>Measure</span><select id="outlook-target"><option value="invoice_line_count">Invoice-line count</option><option value="net_line_value">Net line value</option></select></label>
+        </div>
+        <div class="legend"><span><i class="actual-key"></i>Recent actuals</span><span><i class="forecast-key"></i>Seven-day forecast</span></div>
+        <div class="chart"><canvas id="outlook-chart" role="img" aria-label="Last seven retail actuals followed by the seven-day forecast"></canvas></div>
+        <p id="outlook-summary" class="chart-note"></p>
+        <details><summary>View outlook values</summary><div class="table-wrap"><table><caption class="sr-only">Historical retail outlook</caption><thead><tr><th>Date</th><th>Type</th><th>Value</th></tr></thead><tbody id="outlook-rows"></tbody></table></div></details>
+      </section>
+    </section>
+    <section id="performance-view" aria-labelledby="page-title" hidden>
+    <section class="intro" aria-labelledby="page-title">
+      <p class="eyebrow">MODEL EVALUATION <span aria-hidden="true">/</span> HISTORICAL DEMO</p>
+      <h1 id="page-title">Model performance</h1>
+      <p>Review fraud and anomaly results, explore the Retail forecast, and try the saved models.</p>
+    </section>
+    <section aria-label="Evaluation snapshot" class="metrics">
+      <article class="metric"><p>Credit Card fraud</p><strong id="credit-metric">—</strong><span>Held-out average precision</span></article>
+      <article class="metric"><p>PaySim fraud</p><strong id="paysim-metric">—</strong><span>Held-out alert precision</span></article>
+      <article class="metric"><p>Retail flagged days</p><strong id="retail-metric">—</strong><span>Flagged / held-out active days</span></article>
+      <article class="metric"><p>Retail volume forecast</p><strong id="forecast-metric">—</strong><span>Held-out weighted absolute error</span></article>
+    </section>
+    <div class="primary-grid">
+      <section class="panel" id="forecast" aria-labelledby="forecast-title">
+        <div class="panel-heading">
+          <div><h2 id="forecast-title">Retail forecast</h2><p id="forecast-period">Waiting for saved holdout predictions</p></div>
+          <label class="control"><span>Measure</span><select id="forecast-target"><option value="invoice_line_count">Invoice-line count</option><option value="net_line_value">Net line value</option></select></label>
+        </div>
+        <div class="legend"><span><i class="actual-key"></i>Actual</span><span><i class="forecast-key"></i>Forecast</span></div>
+        <div class="chart">
+          <canvas id="forecast-chart" role="img" aria-label="Actual and predicted daily Retail values over the holdout period"></canvas>
+        </div>
+        <p id="forecast-summary" class="chart-note"></p>
+        <details><summary>View holdout values</summary><div class="table-wrap"><table><caption class="sr-only">Retail holdout values</caption><thead><tr><th>Date</th><th>Actual</th><th>Forecast</th></tr></thead><tbody id="forecast-rows"></tbody></table></div></details>
+      </section>
+      <section class="panel demo" aria-labelledby="demo-title">
+        <h2 id="demo-title">Try a prediction</h2>
+        <p>Send example values to a saved model.</p>
+        <form id="score-form">
+          <label class="control"><span>Model</span><select id="score-model">
+            <option value="fraud/paysim">PaySim fraud</option><option value="fraud/ieee_cis">IEEE-CIS fraud</option>
+            <option value="fraud/credit_card">Credit Card fraud</option><option value="anomaly/credit_card">Credit Card anomaly</option>
+            <option value="anomaly/online_retail_ii">Retail daily anomaly</option>
+          </select></label>
+          <div id="score-fields" class="score-fields"></div>
+          <button id="score-button" type="submit">Score example</button>
+        </form>
+        <div id="score-result" class="score-result" role="status" aria-live="polite">The score and alert cutoff will appear here.</div>
+      </section>
+    </div>
+    <section class="panel" id="fraud" aria-labelledby="fraud-title">
+      <h2 id="fraud-title">Fraud benchmarks</h2>
+      <p>Scores are from each source’s own holdout. Split methods and fraud prevalence differ.</p>
+      <div class="table-wrap"><table><caption class="sr-only">Fraud model evaluation by source</caption><thead>
+        <tr><th>Source</th><th>Selected model</th><th>Average precision</th><th>Alert precision</th><th>Recall</th></tr>
+      </thead><tbody id="fraud-rows"></tbody></table></div>
+    </section>
+    <section class="panel" id="anomalies" aria-labelledby="anomaly-title">
+      <h2 id="anomaly-title">Anomaly alerts</h2>
+      <p>Alert rates reflect each run’s cutoff and data window. Retail days are candidates for investigation.</p>
+      <div class="table-wrap"><table><caption class="sr-only">Anomaly alert counts by split</caption><thead>
+        <tr><th>Source</th><th>Validation alerts</th><th>Holdout alerts</th><th>Holdout rate</th></tr>
+      </thead><tbody id="anomaly-rows"></tbody></table></div>
+    </section>
+    <section class="panel" id="explanations" aria-labelledby="explanation-title">
+      <h2 id="explanation-title">Why this result?</h2>
+      <div id="explanation-cards" class="explanations"></div>
+    </section>
+    </section>
+    <footer>Smart Anomaly &amp; Forecasting Platform · Historical demonstration</footer>
+  </main>
+</body>
+</html>

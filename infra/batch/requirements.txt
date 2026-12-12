@@ -1,0 +1,4 @@
+boto3==1.37.38
+botocore==1.37.38
+numpy==1.26.4
+pyarrow==17.0.0

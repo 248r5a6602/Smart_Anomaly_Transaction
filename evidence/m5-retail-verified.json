@@ -1,0 +1,113 @@
+{
+  "source": "online_retail_ii",
+  "detector": "isolation_forest",
+  "features": [
+    "line_count",
+    "positive_line_value",
+    "median_absolute_line_value"
+  ],
+  "model_settings": {
+    "trees": 100,
+    "rows_per_tree": 363,
+    "random_state": 42
+  },
+  "input_sha256": {
+    "online_retail_ii_raw.parquet": "e75b23cf3add399ee11e439986537c8f1369e0dff0360fd0bb6836a02f736cf1"
+  },
+  "target_validation_alert_rate": 0.05,
+  "threshold": 0.5166369478432692,
+  "score_direction": "higher is more unusual; alert when score > threshold",
+  "splits": {
+    "fit": {
+      "rows": 363,
+      "offset_min": 0.0,
+      "offset_max": 449.0
+    },
+    "validation": {
+      "rows": 121,
+      "offset_min": 450.0,
+      "offset_max": 597.0
+    },
+    "test": {
+      "rows": 120,
+      "offset_min": 598.0,
+      "offset_max": 738.0
+    }
+  },
+  "validation": {
+    "rows": 121,
+    "alerts": 6,
+    "alert_rate": 0.049586776859504134
+  },
+  "test": {
+    "rows": 120,
+    "alerts": 37,
+    "alert_rate": 0.30833333333333335
+  },
+  "versions": {
+    "python": "3.8.10",
+    "numpy": "1.24.4",
+    "pandas": "2.0.3",
+    "pyarrow": "17.0.0",
+    "scikit_learn": "1.3.2"
+  },
+  "retail_context": {
+    "first_observed_date": "2009-12-01",
+    "last_observed_date": "2011-12-09",
+    "active_dates": 604,
+    "holdout_start": "2011-07-22",
+    "holdout_end": "2011-12-09",
+    "fit_feature_medians": {
+      "line_count": 1540.0,
+      "positive_line_value": 29021.78,
+      "median_absolute_line_value": 10.2
+    },
+    "highest_scoring_flagged_days": [
+      {
+        "local_date": "2011-12-09",
+        "line_count": 1633,
+        "positive_line_value": 200938.6,
+        "median_absolute_line_value": 9.48,
+        "review_line_count": 7,
+        "anomaly_score": 0.7019730204888737,
+        "flagged": true
+      },
+      {
+        "local_date": "2011-12-08",
+        "line_count": 4940,
+        "positive_line_value": 82495.0,
+        "median_absolute_line_value": 6.75,
+        "review_line_count": 69,
+        "anomaly_score": 0.6333201131347489,
+        "flagged": true
+      },
+      {
+        "local_date": "2011-09-20",
+        "line_count": 1718,
+        "positive_line_value": 109612.03,
+        "median_absolute_line_value": 13.395,
+        "review_line_count": 9,
+        "anomaly_score": 0.6251875769961213,
+        "flagged": true
+      },
+      {
+        "local_date": "2011-12-05",
+        "line_count": 5331,
+        "positive_line_value": 88741.96,
+        "median_absolute_line_value": 7.46,
+        "review_line_count": 29,
+        "anomaly_score": 0.6227148826412641,
+        "flagged": true
+      },
+      {
+        "local_date": "2011-11-29",
+        "line_count": 4313,
+        "positive_line_value": 72595.93,
+        "median_absolute_line_value": 6.58,
+        "review_line_count": 18,
+        "anomaly_score": 0.6095099795830037,
+        "flagged": true
+      }
+    ]
+  }
+}
